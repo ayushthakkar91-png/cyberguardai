@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0"
+  }
+}

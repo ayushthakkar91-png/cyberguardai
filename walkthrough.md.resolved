@@ -1,0 +1,92 @@
+# Cyber Threat Detection System Walkthrough
+
+I have successfully implemented the full-stack Cyber Threat Detection System.
+
+## Architecture
+- **Backend**: FastAPI (`backend/services/api_gateway`), ML Engine (`backend/ml`), Blockchain Logger (`backend/services/blockchain`).
+- **Database**: MongoDB (via `pymongo`).
+- **Blockchain**: Local Hardhat Network (`smart-contracts`).
+- **Data**: CICIDS2017 CSVs (expected in `backend/data/`).
+
+## 🚀 Run Instructions
+
+### 1. Setup Environment
+Ensure you have Python 3.10+ and Node.js installed.
+
+```bash
+# Backend Virtual Env
+cd backend
+python -m venv venv
+./venv/Scripts/activate
+pip install -r requirements.txt
+
+# Smart Contracts
+cd ../smart-contracts
+npm install
+```
+
+### 2. Start Infrastructure
+You need 3 separate terminals.
+
+**Terminal 1: MongoDB**
+Ensure MongoDB is running locally on port 27017.
+
+**Terminal 2: Blockchain**
+```bash
+cd smart-contracts
+npx hardhat node
+```
+*Keep this running. It will print 20 private keys.*
+
+**Terminal 3: Deploy & Run Backend**
+First, deploy the contract:
+```bash
+cd smart-contracts
+npx hardhat run scripts/deploy.js --network localhost
+```
+Copy the **deployed address**.
+
+Then, update `backend/.env`:
+```env
+CHAIN_ENABLED=true
+CHAIN_RPC_URL=http://127.0.0.1:8545
+CHAIN_CONTRACT_ADDRESS=<PASTE_ADDRESS_HERE>
+CHAIN_PRIVATE_KEY=<COPY_ONE_PRIVATE_KEY_FROM_HARDHAT_NODE>
+```
+
+Train the Model (requires CSVs in `backend/data/`):
+```bash
+cd backend
+python -m ml.train_cicids2017
+```
+
+Start the API:
+```bash
+uvicorn services.api_gateway.main:app --reload
+```
+
+## 🧪 Testing
+
+### 1. Predict & Log
+```bash
+curl -X POST "http://127.0.0.1:8000/predict" \
+     -H "Content-Type: application/json" \
+     -d '{"features": [0.1, 0.5, ...]}' # Replace with real 70+ features or use dict
+```
+
+### 2. Verify Event
+```bash
+curl "http://127.0.0.1:8000/verify/<EVENT_ID>"
+```
+
+### 3. View Stats
+```bash
+curl "http://127.0.0.1:8000/stats"
+```
+
+## Changes Made
+- Renamed `backend/services/` folders to `api_gateway`, `ml_engine`, `threat_detection` for Python compatibility.
+- Implemented robust `train_cicids2017.py` with label mapping.
+- Implemented `predictor.py` with confidence scoring.
+- Implemented `logger.py` for immutable blockchain logging.
+- Created `ThreatLog.sol` for storing event hashes.

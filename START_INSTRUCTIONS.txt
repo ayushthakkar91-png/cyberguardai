@@ -1,0 +1,51 @@
+Cyber Threat Detection System - Startup Instructions
+
+To start the entire full-stack application, you will need to open 3 separate terminal windows.
+
+=======================================================
+TERMINAL 1: Start the Local Blockchain
+=======================================================
+1. Open a new terminal.
+2. Navigate to the smart contracts folder:
+   cd c:\Users\ayush\Desktop\cyber-threat-detection-system\smart-contracts
+3. Start the local Hardhat node:
+   npx hardhat node
+   
+* Keep this terminal open and running.
+
+=======================================================
+TERMINAL 2: Start the Backend API (FastAPI)
+=======================================================
+* Prerequisite: Ensure MongoDB is running on your machine (default port 27017).
+
+1. Open a second terminal.
+2. Navigate to the backend folder:
+   cd c:\Users\ayush\Desktop\cyber-threat-detection-system\backend
+3. Activate your Python virtual environment:
+   .\venv\Scripts\activate
+4. Start the backend server:
+   uvicorn services.api_gateway.main:app --reload
+
+* Keep this terminal open and running. The API will be available at http://127.0.0.1:8000.
+
+=======================================================
+TERMINAL 3: Start the Frontend Dashboard (Streamlit)
+=======================================================
+1. Open a third terminal.
+2. Navigate to the frontend folder:
+   cd c:\Users\ayush\Desktop\cyber-threat-detection-system\frontend
+3. Start the Streamlit frontend:
+   streamlit run app.py
+
+* Keep this terminal open and running. This command will automatically open the interactive dashboard in your default web browser (usually at http://localhost:8501).
+
+
+-------------------------------------------------------
+Troubleshooting / First Time Setup:
+-------------------------------------------------------
+If this is your very first time running the system, ensure you have:
+1. Deployed the smart contract:
+   (Inside the smart-contracts folder) npx hardhat run scripts/deploy.js --network localhost
+2. Copied the Deployed Contract Address into your backend/.env file (CHAIN_CONTRACT_ADDRESS).
+3. Trained the Machine Learning model:
+   (Inside the backend folder) python -m ml.train_cicids2017

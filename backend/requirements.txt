@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-dotenv
+pymongo
+pandas
+numpy
+scikit-learn
+joblib
+loguru
+web3
+eth-account
+cryptography
+streamlit
+plotly
